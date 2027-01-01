@@ -29,10 +29,10 @@ function FailTransfer {
 function BeginCheck {
     $script:mode='check'
     $ui.Section.Text=L 'Stable releases' '正式版本'
-    $ui.Notes.Text=L 'Only stable releases from Yuniuy/MacDock are checked. You choose when to download and restart.' '仅检查 Yuniuy/MacDock 的正式版本。下载和重启前都会等待你的确认。'
+    $ui.Notes.Text=L 'Only stable releases from longbenquan/MacDock are checked. You choose when to download and restart.' '仅检查 longbenquan/MacDock 的正式版本。下载和重启前都会等待你的确认。'
     $ui.Version.Text='MacDock   '+$env:MD_VERSION
     SetPanel (L 'Checking for updates…' '正在检查更新…') 'GitHub Releases' '' (L 'Cancel' '取消')
-    StartTransfer 'https://api.github.com/repos/Yuniuy/MacDock/releases/latest' 1MB
+    StartTransfer 'https://api.github.com/repos/longbenquan/MacDock/releases/latest' 1MB
 }
 function FinishTransfer {
     $bytes=$data.ToArray()
@@ -68,7 +68,7 @@ function ReadTransfer {
         if ($phase -eq 'headers') {
             $script:response=$result
             if ([int]$response.StatusCode -ne 200 -or $response.RequestMessage.RequestUri.Scheme -ne 'https' -or
-                ($mode -eq 'check' -and $response.RequestMessage.RequestUri.AbsoluteUri -cne 'https://api.github.com/repos/Yuniuy/MacDock/releases/latest') -or
+                ($mode -eq 'check' -and $response.RequestMessage.RequestUri.AbsoluteUri -cne 'https://api.github.com/repos/longbenquan/MacDock/releases/latest') -or
             $response.Content.Headers.ContentLength -gt $limit) {throw 'Invalid HTTPS response'}
             $script:stream=$response.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
             $script:phase='body'

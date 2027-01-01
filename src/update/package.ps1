@@ -16,7 +16,7 @@ function SelectPackage($release,$current) {
         if ($tag -cnotmatch '\Av1\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\z') {return}
     } elseif ($next -le $from -or ($from.Major -lt 49 -and $next.Major -eq 49)) {return}
     $name='MacDock-V'+$tag.Substring(1)+'-Windows-x64.zip'
-    $url='https://github.com/Yuniuy/MacDock/releases/download/'+$tag+'/'+$name
+    $url='https://github.com/longbenquan/MacDock/releases/download/'+$tag+'/'+$name
     $files=@($release.assets | Where-Object {$_.name -ceq $name})
     if ($files.Count -ne 1) {throw 'No unique x64 package'}
     $asset=$files[0]

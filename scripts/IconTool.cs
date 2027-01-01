@@ -7,9 +7,9 @@ using System.Windows.Forms;
 
 [assembly: System.Reflection.AssemblyProduct("MacDock")]
 [assembly: System.Reflection.AssemblyTitle("MacDock IconTool")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyFileVersion("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyFileVersion("1.0.1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersion("1.0.1.0")]
 
 namespace MacDockTools
 {

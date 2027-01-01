@@ -57,7 +57,7 @@ function NewPanel {
   <DockPanel Grid.Row='3'>
    <Button Name='Go' DockPanel.Dock='Right' Background='#2261DD' Foreground='White'/>
    <Button Name='Later' DockPanel.Dock='Right' Margin='0,0,10,0'/>
-   <TextBlock Text='GitHub · Yuniuy/MacDock' Foreground='#61728A' VerticalAlignment='Center'/>
+   <TextBlock Text='GitHub · longbenquan/MacDock' Foreground='#61728A' VerticalAlignment='Center'/>
   </DockPanel>
  </Grid>
 </Window>

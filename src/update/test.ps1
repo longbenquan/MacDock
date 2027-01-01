@@ -1,7 +1,7 @@
 # Offline checks for the embedded helper. No live network, install or app launch.
 $env:MD_ZH='1'
 $env:MD_VERSION='v49.5'
-$asset=@{name='MacDock-V49.6-Windows-x64.zip';size=3;digest='sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';browser_download_url='https://github.com/Yuniuy/MacDock/releases/download/v49.6/MacDock-V49.6-Windows-x64.zip'}
+$asset=@{name='MacDock-V49.6-Windows-x64.zip';size=3;digest='sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad';browser_download_url='https://github.com/longbenquan/MacDock/releases/download/v49.6/MacDock-V49.6-Windows-x64.zip'}
 $release=@{tag_name='v49.6';assets=@($asset);draft=$false;prerelease=$false;body='更新测试'}
 $pkg=SelectPackage $release $env:MD_VERSION
 if (!$pkg -or (SelectPackage $release 'v49.6.0') -or (SelectPackage $release 'v49.10')) {throw 'Ordering'}
@@ -11,7 +11,7 @@ function CheckPath($from,$tag,$expected) {
     $name='MacDock-V'+$tag.Substring(1)+'-Windows-x64.zip'
     $file=$asset.Clone()
     $file.name=$name
-    $file.browser_download_url='https://github.com/Yuniuy/MacDock/releases/download/'+$tag+'/'+$name
+    $file.browser_download_url='https://github.com/longbenquan/MacDock/releases/download/'+$tag+'/'+$name
     $candidate=@{tag_name=$tag;assets=@($file);draft=$false;prerelease=$false}
     $chosen=SelectPackage $candidate $from
     if ([bool]$chosen -ne $expected) {throw "Ordering $from to $tag"}

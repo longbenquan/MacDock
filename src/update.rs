@@ -17,7 +17,7 @@ use windows::Win32::{
 mod signed;
 
 // Public fork tags are independent of the upstream Cargo package version.
-pub const VERSION: &str = "v1.0.0";
+pub const VERSION: &str = "v1.0.1";
 #[cfg(any(test, not(feature = "signed-updater")))]
 const HELPER: &str = concat!(
     include_str!("update/package.ps1"),
@@ -103,8 +103,8 @@ pub fn check(manual: bool) {
             if run(manual).is_err() && manual {
                 use windows::Win32::UI::WindowsAndMessaging::*;
                 let msg = crate::i18n::fmt!(
-                    "Cannot open the updater. See github.com/Yuniuy/MacDock/releases",
-                    "更新窗口无法打开，请访问 github.com/Yuniuy/MacDock/releases"
+                    "Cannot open the updater. See github.com/longbenquan/MacDock/releases",
+                    "更新窗口无法打开，请访问 github.com/longbenquan/MacDock/releases"
                 );
                 let wide = crate::shell::wide(&msg);
                 unsafe {

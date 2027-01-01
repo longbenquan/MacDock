@@ -1,32 +1,38 @@
 [English](README.md) | **简体中文**
 
-# MacDock 1.0.0 · Windows 11 桌面程序坞
+# MacDock 1.0.1 · Windows 11 桌面程序坞
 
 ![Windows 11](https://img.shields.io/badge/Windows-11%20x64-0078D4?logo=windows11&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-Native-CE422B?logo=rust&logoColor=white)
 ![Direct3D 11](https://img.shields.io/badge/UI-Win32%20%2B%20Direct3D%2011-6E4FB8)
-[![Release](https://img.shields.io/github/v/release/Yuniuy/MacDock?label=Release&color=0A84FF)](https://github.com/Yuniuy/MacDock/releases/latest)
+[![Release](https://img.shields.io/github/v/release/longbenquan/MacDock?label=Release&color=0A84FF)](https://github.com/longbenquan/MacDock/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34C759)](LICENSE)
 
 把鼠标沿着程序坞扫过去，图标会依次抬起。下雪时，再扫一次就能把玻璃边缘的积雪推开。
 
-**[下载 Windows 11 x64 便携版 · V1.0.0](https://github.com/Yuniuy/MacDock/releases/download/v1.0.0/MacDock-V1.0.0-Windows-x64.zip)**　·　[版本说明与校验值](https://github.com/Yuniuy/MacDock/releases/tag/v1.0.0)　·　[中文使用说明](docs/quick-start.zh-CN.txt)　·　[问题反馈 (Issues)](https://github.com/Yuniuy/MacDock/issues)
+**[下载 Windows 11 x64 便携版 · V1.0.1](https://github.com/longbenquan/MacDock/releases/download/v1.0.1/MacDock-V1.0.1-Windows-x64.zip)**　·　[版本说明与校验值](https://github.com/longbenquan/MacDock/releases/tag/v1.0.1)　·　[中文使用说明](docs/quick-start.zh-CN.txt)　·　[问题反馈 (Issues)](https://github.com/longbenquan/MacDock/issues)
 
 下载上面的 ZIP，右键选择「全部解压」，保留 `fonts` 文件夹，双击 **`macdock.exe`**。GitHub 绿色 Code 按钮下载的是源代码。想单独调某个应用的大小或换图，双击包里的 **`IconTool.exe`**。
 
-如果用着顺手，欢迎点一下右上角的 **⭐ Star** 收藏仓库，方便后续回来获取新版本；遇到问题或有功能建议，欢迎直接提 [Issue](https://github.com/Yuniuy/MacDock/issues)。
+如果用着顺手，欢迎点一下右上角的 **⭐ Star** 收藏仓库，方便后续回来获取新版本；遇到问题或有功能建议，欢迎直接提 [Issue](https://github.com/longbenquan/MacDock/issues)。
 
 > 首次启动默认隐藏 Windows 任务栏。想恢复时，点左上角菜单里的「退出程序坞」。AI 用量统计默认关闭。程序会在本机缓存部分窗口画面，详见下方的[数据说明](#本机数据与联网)。
 
 ![MacDock 1.0.0](docs/macdock-1.0.0.png)
 
-[观看 71 秒宣传片](https://github.com/Yuniuy/MacDock/releases/download/v1.0.0/MacDock-1.0.0.mp4) · [完整更新日志](docs/release-v2.zh-CN.md)
+[V1.0.1 更新说明](docs/release-v1.0.1.md) · [1.0.0 更新说明](docs/release-v1.0.0.md)
 
 ### Windows 11 智能应用控制与签名
 
-公开版 **v1.0.0** 的 `macdock.exe`、`IconTool.exe` 和两份随包 PowerShell 脚本均未签名。智能应用控制可能因无法确认可信度而阻止运行。SHA-256 只能核对下载内容，不能证明发布者身份。若 Windows 阻止运行，请保留系统防护、暂停使用被拦截的文件，记录提示原文、文件名、版本和哈希。若报告威胁，请在保护历史记录核对检测名称，勿恢复或放行。等待经验证的签名版本。反馈前遮盖用户名和路径。
+公开版 **v1.0.1** 的 `macdock.exe`、`IconTool.exe` 和两份随包 PowerShell 脚本均未签名。智能应用控制可能因无法确认可信度而阻止运行。SHA-256 只能核对下载内容，不能证明发布者身份。若 Windows 阻止运行，请保留系统防护、暂停使用被拦截的文件，记录提示原文、文件名、版本和哈希。若报告威胁，请在保护历史记录核对检测名称，勿恢复或放行。等待经验证的签名版本。反馈前遮盖用户名和路径。
 
 [签名政策与排查步骤](docs/code-signing.md) · [微软智能应用控制说明](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+
+## 1.0.1 更新
+
+台前调度与 Windows 分屏可以同时使用：贴靠到半屏、四分屏或拖动分隔线调整比例后的窗口不会被收进台前调度，Snap Assist 推荐窗口点选后直接进入另一半屏。通知中心移至菜单栏最右侧铃铛，单条左滑「删除」与「全部清除」都会同步删除 Windows 通知中心（Win+N）里的通知。同应用通知自动分组，点击卡片图标打开或聚焦应用并清理该应用通知；面板随通知数量向下延展至约半屏，超出部分用右下角 ↑/↓ 翻页。
+
+详细说明与校验方式见 [V1.0.1 更新说明](docs/release-v1.0.1.md)。
 
 ## 1.0.0 更新
 
@@ -69,7 +75,7 @@
 
 ## 项目来源与二次开发声明
 
-本项目由 **Yuniuy** 基于 [GodrezJr2/MacDock 0.8.4](https://github.com/GodrezJr2/MacDock/tree/22c6498d3637e7d3de081573e7df2db1c25d77f4) 二次开发并独立维护。感谢原作者 **Jayson Christopher Lim** 开源 MacDock。本分支保留原作者的版权声明，代码沿用 [MIT 许可证](LICENSE)。
+本项目是基于 [GodrezJr2/MacDock 0.8.4](https://github.com/GodrezJr2/MacDock/tree/22c6498d3637e7d3de081573e7df2db1c25d77f4) 的独立分支，当前在 [longbenquan/MacDock](https://github.com/longbenquan/MacDock) 维护，早期版本由 **Yuniuy** 发布。感谢原作者 **Jayson Christopher Lim** 开源 MacDock。本分支保留原作者的版权声明，代码沿用 [MIT 许可证](LICENSE)。
 
 围绕 Windows 11 的日常使用体验，本分支主要做了以下改进。
 
@@ -78,9 +84,9 @@
 - 完善中文界面和常用软件适配，支持从程序坞唤回已收进托盘的微信。
 - 调整多显示器下的程序坞布局，优化图标缓存与动画渲染。
 
-**V1.0.0** 是本分支的发布编号，Rust 包版本沿用上游的 0.8.4。本版面向 Windows 11 x64，使用 Rust、Win32 和 Direct3D 11。
+**V1.0.1** 是本分支的发布编号，Rust 包版本沿用上游的 0.8.4。本版面向 Windows 11 x64，使用 Rust、Win32 和 Direct3D 11。
 
-欢迎试用、反馈问题和参与改进。如果你转载本项目或制作介绍视频，希望你能附上[本分支的 GitHub 地址](https://github.com/Yuniuy/MacDock)，方便读者找到对应版本。
+欢迎试用、反馈问题和参与改进。如果你转载本项目或制作介绍视频，希望你能附上[本分支的 GitHub 地址](https://github.com/longbenquan/MacDock)，方便读者找到对应版本。
 
 ## 可以先试试
 
@@ -174,7 +180,7 @@ Copy-Item -LiteralPath .\fonts -Destination .\target\x86_64-pc-windows-gnu\relea
 
 代码沿用 [MIT 许可证](LICENSE)，保留上游版权声明。字体按各自许可证分发。[Inter](fonts/Inter-OFL.txt) 及由它生成的 Plate Display 和 Plate Text、[思源黑体](fonts/SourceHanSans-OFL.txt) 均附有 SIL Open Font License。Plate 字体的生成脚本在 [scripts/make_widget_faces.py](scripts/make_widget_faces.py)。
 
-欢迎在 [Issues](https://github.com/Yuniuy/MacDock/issues) 反馈问题或提交建议。反馈 Bug 时，请提供 Windows 版本、显示器缩放比例及复现步骤，先去掉截图里可识别个人的信息。
+欢迎在 [Issues](https://github.com/longbenquan/MacDock/issues) 反馈问题或提交建议。反馈 Bug 时，请提供 Windows 版本、显示器缩放比例及复现步骤，先去掉截图里可识别个人的信息。
 
 ## 赞赏支持
 

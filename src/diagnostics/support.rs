@@ -65,7 +65,7 @@ pub fn open() {
             u.save();
         }
     });
-    crate::shell::launch("https://github.com/Yuniuy/MacDock");
+    crate::shell::launch("https://github.com/longbenquan/MacDock");
 }
 #[test]
 fn once_only() {

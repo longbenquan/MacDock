@@ -1,32 +1,38 @@
-English | **[简体中文](README.zh-CN.md)** · **[Download portable ZIP (V1.0.0)](https://github.com/Yuniuy/MacDock/releases/download/v1.0.0/MacDock-V1.0.0-Windows-x64.zip)**
+English | **[简体中文](README.zh-CN.md)** · **[Download portable ZIP (V1.0.1)](https://github.com/longbenquan/MacDock/releases/download/v1.0.1/MacDock-V1.0.1-Windows-x64.zip)**
 
-# MacDock 1.0.0 · macOS-Style Liquid Glass Dock for Windows 11
+# MacDock 1.0.1 · macOS-Style Liquid Glass Dock for Windows 11
 
 ![Windows 11](https://img.shields.io/badge/Windows-11%20x64-0078D4?logo=windows11&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-Native-CE422B?logo=rust&logoColor=white)
 ![Direct3D 11](https://img.shields.io/badge/UI-Win32%20%2B%20Direct3D%2011-6E4FB8)
-[![Release](https://img.shields.io/github/v/release/Yuniuy/MacDock?label=Release&color=0A84FF)](https://github.com/Yuniuy/MacDock/releases/latest)
+[![Release](https://img.shields.io/github/v/release/longbenquan/MacDock?label=Release&color=0A84FF)](https://github.com/longbenquan/MacDock/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34C759)](LICENSE)
 
 Sweep your cursor across the dock and icons rise smoothly in a wave. When it snows, sweep across again to brush accumulated snow off the glass rim.
 
-**[Download Windows 11 x64 Portable · V1.0.0](https://github.com/Yuniuy/MacDock/releases/download/v1.0.0/MacDock-V1.0.0-Windows-x64.zip)** · [Release Notes & SHA-256](https://github.com/Yuniuy/MacDock/releases/tag/v1.0.0) · [Quick Start (EN)](docs/quick-start.en.txt) · [中文说明](README.zh-CN.md) · [Issues](https://github.com/Yuniuy/MacDock/issues)
+**[Download Windows 11 x64 Portable · V1.0.1](https://github.com/longbenquan/MacDock/releases/download/v1.0.1/MacDock-V1.0.1-Windows-x64.zip)** · [Release Notes & SHA-256](https://github.com/longbenquan/MacDock/releases/tag/v1.0.1) · [Quick Start (EN)](docs/quick-start.en.txt) · [中文说明](README.zh-CN.md) · [Issues](https://github.com/longbenquan/MacDock/issues)
 
 Download the ZIP above, right-click and choose **Extract All**, keep the `fonts` folder alongside the executable, and double-click **`macdock.exe`**. GitHub's green **Code** button downloads source code, not the ready-to-run build. To adjust an individual app's icon size or swap its icon image, double-click **`IconTool.exe`** in the extracted folder.
 
-If MacDock makes your Windows 11 desktop nicer, consider giving it a **⭐ Star** in the top-right corner so you can easily find future updates — and feel free to open an [Issue](https://github.com/Yuniuy/MacDock/issues) for bug reports or feature requests.
+If MacDock makes your Windows 11 desktop nicer, consider giving it a **⭐ Star** in the top-right corner so you can easily find future updates — and feel free to open an [Issue](https://github.com/longbenquan/MacDock/issues) for bug reports or feature requests.
 
 > On first launch, MacDock hides the Windows taskbar by default. To restore it, open the top-left menu and choose **Quit Dock**. AI usage tracking is off by default. Minimized window snapshots may be cached locally for animations — see [Local Data & Network Access](#local-data--network-access) below.
 
 ![MacDock 1.0.0](docs/macdock-1.0.0.png)
 
-[Watch the 71-second tour](https://github.com/Yuniuy/MacDock/releases/download/v1.0.0/MacDock-1.0.0.mp4) · [Release notes](docs/release-v1.0.0.md)
+[Release notes for V1.0.1](docs/release-v1.0.1.md) · [What's new in 1.0.0](docs/release-v1.0.0.md)
 
 ### Windows 11 Smart App Control
 
-Public **v1.0.0** ships unsigned copies of `macdock.exe`, `IconTool.exe` and both PowerShell tools. Smart App Control may block launch if it cannot establish trust. A SHA-256 match checks the download, not publisher identity. Keep security protections enabled. If blocked, stop and wait for a verified signed build. Note the message, filename, version and hash. For a threat detection, record the name in Protection History without restoring the file. Redact private paths before reporting.
+Public **v1.0.1** ships unsigned copies of `macdock.exe`, `IconTool.exe` and both PowerShell tools. Smart App Control may block launch if it cannot establish trust. A SHA-256 match checks the download, not publisher identity. Keep security protections enabled. If blocked, stop and wait for a verified signed build. Note the message, filename, version and hash. For a threat detection, record the name in Protection History without restoring the file. Redact private paths before reporting.
 
 [Code signing policy and diagnostics](docs/code-signing.md) · [Microsoft FAQ](https://support.microsoft.com/en-us/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions)
+
+## What’s new in 1.0.1
+
+Stage Manager and Windows Snap now work together. Windows-snapped windows stay out of Stage Manager, Snap Assist suggestions snap directly into the other half, and snapped windows remain exempt after you drag the split divider. The notification center moves to a bell at the far right of the menu bar, with real deletion that is mirrored in Windows Notification Center (Win+N). Notifications are grouped per app, clicking a card's app icon focuses the open window or launches the app and clears its notifications, and the panel expands with the notification count up to about half the screen with paging for the rest.
+
+See [release notes for V1.0.1](docs/release-v1.0.1.md) for details and verification.
 
 ## What’s new in 1.0.0
 
@@ -69,7 +75,7 @@ Go to **Settings → General → Check for updates**. V49.8 users can upgrade di
 
 ## Origin & Fork Notice
 
-This repository is independently developed and maintained by **Yuniuy** as a fork of [GodrezJr2/MacDock 0.8.4](https://github.com/GodrezJr2/MacDock/tree/22c6498d3637e7d3de081573e7df2db1c25d77f4). Huge thanks to the original author **Jayson Christopher Lim** for open-sourcing MacDock. This fork retains the original copyright notice and remains under the [MIT License](LICENSE).
+This is an independent fork of [GodrezJr2/MacDock 0.8.4](https://github.com/GodrezJr2/MacDock/tree/22c6498d3637e7d3de081573e7df2db1c25d77f4), maintained at [longbenquan/MacDock](https://github.com/longbenquan/MacDock); earlier releases were published by **Yuniuy**. Huge thanks to the original author **Jayson Christopher Lim** for open-sourcing MacDock. This fork retains the original copyright notice and remains under the [MIT License](LICENSE).
 
 Key changes focused on everyday Windows 11 usability:
 
@@ -78,9 +84,9 @@ Key changes focused on everyday Windows 11 usability:
 - Polished multi-language UI (automatically follows Windows language for English, Simplified Chinese, and Indonesian), improved everyday app compatibility, and added tray recall for minimized WeChat windows.
 - Improved multi-monitor dock layout, icon caching, and animation rendering.
 
-**V1.0.0** is this fork's release label (the underlying Rust crate version remains `0.8.4`). This build targets **Windows 11 x64** using Rust, Win32, and Direct3D 11.
+**V1.0.1** is this fork's release label (the underlying Rust crate version remains `0.8.4`). This build targets **Windows 11 x64** using Rust, Win32, and Direct3D 11.
 
-Feedback, bug reports, and contributions are welcome. If you repost or feature this project in a video or article, please link back to [this fork's GitHub repository](https://github.com/Yuniuy/MacDock) so readers can find the matching build.
+Feedback, bug reports, and contributions are welcome. If you repost or feature this project in a video or article, please link back to [this fork's GitHub repository](https://github.com/longbenquan/MacDock) so readers can find the matching build.
 
 ## Things to Try First
 
@@ -174,7 +180,7 @@ Dependencies are pinned in `Cargo.lock`. Build on Windows so the Genie HLSL shad
 
 Code is licensed under the [MIT License](LICENSE), retaining upstream copyright notices. Bundled fonts follow their respective licenses: [Inter](fonts/Inter-OFL.txt) (along with Plate Display and Plate Text derived via [scripts/make_widget_faces.py](scripts/make_widget_faces.py)) and [Source Han Sans](fonts/SourceHanSans-OFL.txt) are distributed under the SIL Open Font License.
 
-Bug reports and suggestions are welcome in [Issues](https://github.com/Yuniuy/MacDock/issues). When reporting a bug, please include your Windows version, display scaling percentage, and reproduction steps, and redact any personal information from screenshots.
+Bug reports and suggestions are welcome in [Issues](https://github.com/longbenquan/MacDock/issues). When reporting a bug, please include your Windows version, display scaling percentage, and reproduction steps, and redact any personal information from screenshots.
 
 ## Support
 

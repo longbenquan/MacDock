@@ -1,5 +1,5 @@
-MacDock V1.0.0  |  Windows x64  |  Yuniuy Public Fork
-https://github.com/Yuniuy/MacDock
+MacDock V1.0.1  |  Windows x64  |  longbenquan Public Fork
+https://github.com/longbenquan/MacDock
 ==================================================
 
 LOCAL DIAGNOSTICS
@@ -10,7 +10,7 @@ Stopped and disabled are different service states. If no media session is detect
 play a track and check again before considering any system changes.
 
 SECURITY
-V1.0.0 is unsigned. Smart App Control may block launch.
+V1.0.1 is unsigned. Smart App Control may block launch.
 Keep protection on. If blocked, stop, leave quarantined files alone and wait for a verified signed build.
 Inspect Properties > Digital Signatures. ZIP SHA-256 alone does not establish publisher identity.
 Report the Windows build, filename, hash and exact message with personal paths redacted.
@@ -43,7 +43,7 @@ FIRST RUN
    check "Open Dock at Login".
 
 SOFTWARE UPDATES
-Go to Settings → General → Check for updates. V49.8 users can upgrade directly. For earlier versions, use the full ZIP. V1.0.0 enables checks for new configurations and preserves saved choices. Toggle Automatically check GitHub for updates in Settings → General. Download and installation each require confirmation. When enabled, MacDock checks GitHub for a stable release about a minute after startup and every six hours. Select View update to read the notes, then choose Download. After the SHA-256 check, select Install and restart.
+Go to Settings → General → Check for updates. V49.8 users can upgrade directly. For earlier versions, use the full ZIP. V1.0.1 enables checks for new configurations and preserves saved choices. Toggle Automatically check GitHub for updates in Settings → General. Download and installation each require confirmation. When enabled, MacDock checks GitHub for a stable release about a minute after startup and every six hours. Select View update to read the notes, then choose Download. After the SHA-256 check, select Install and restart.
 Keep the scripts and fonts folders. The updater uses Windows PowerShell.
 
 STAGE MANAGER (OFF BY DEFAULT)
@@ -63,6 +63,9 @@ STAGE MANAGER (OFF BY DEFAULT)
 • Full-screen apps pause Stage on that display. Manually minimized windows,
   topmost windows and dialogs are generally excluded. If perspective is
   unavailable, the dock can show flat previews instead.
+• Windows-snapped windows (half, quarter, or any split ratio after dragging
+  the divider) stay out of Stage Manager, and Snap Assist choices snap
+  directly into place. Both layouts can be used at the same time.
 
 EVERYDAY USE
 • Settings: Open the top-left menu -> "Dock Settings…", or right-click the gap
@@ -96,6 +99,15 @@ EVERYDAY USE
   docks, some controls may collapse.
 • Desktop widgets: Right-click any card to edit, adjust, or remove it. Weather
   requires internet access; set your preferred city.
+• Notification Center: Click the bell at the far right of the menu bar.
+  Notifications from the same app are stacked and collapsed by default; click
+  the group header to expand. Click the app icon on a card to focus the app's
+  open window (restoring it if minimized) or launch it, then clear that app's
+  notifications. Click elsewhere on a card to expand or collapse its body.
+  Swipe left to reveal Delete and actually remove the notification; Clear All
+  also removes them from Windows Notification Center (Win+N). The panel grows
+  downward with the notification count up to about half the screen; use the
+  ↑/↓ buttons at the bottom-right to page through the rest.
 • "Show AI Usage" is off by default on fresh configs (existing Preview configs
   keep their saved toggle). When enabled, it reads local logs and session info
   from AI tools; turning it off stops polling. Claude online quota lookup is a
@@ -142,6 +154,6 @@ QUIT & RESTORE TASKBAR
   and delete the extracted folder. Local settings and notes live in
   %APPDATA%\MacDock-Preview-V2 — back up or remove as desired.
 
-Based on GodrezJr2/MacDock 0.8.4. V1.0.0 is this independent fork's release
+Based on GodrezJr2/MacDock 0.8.4. V1.0.1 is this independent fork's release
 number. Code license: LICENSE (MIT). Licenses for Inter, Plate Display, Plate
 Text, and Source Han Sans are included in the fonts folder.
