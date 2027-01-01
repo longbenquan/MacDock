@@ -457,6 +457,10 @@ fn launch_classification_handles_multibyte_shortcuts() {
 }
 
 pub fn launch(target: &str) {
+    let _ = launch_ok(target);
+}
+
+pub fn launch_ok(target: &str) -> bool {
     unsafe {
         let open = wide("open");
         if is_shell(target) {
@@ -468,21 +472,24 @@ pub fn launch(target: &str) {
                 PCWSTR(arg.as_ptr()),
                 PCWSTR::null(),
                 SW_SHOWNORMAL,
-            );
+            )
+            .0 as isize
+                > 32
         } else {
             // a file type with no app behind it (.json on a stock Windows 10) makes ShellExecute stall ~30 s
             // and then fail silently, so such a file goes straight to Notepad
             if std::path::Path::new(target).is_file() && !has_handler(target) {
                 let (exe, arg) = (wide("notepad.exe"), wide(&format!("\"{target}\"")));
-                ShellExecuteW(
+                return ShellExecuteW(
                     HWND::default(),
                     PCWSTR(open.as_ptr()),
                     PCWSTR(exe.as_ptr()),
                     PCWSTR(arg.as_ptr()),
                     PCWSTR::null(),
                     SW_SHOWNORMAL,
-                );
-                return;
+                )
+                .0 as isize
+                    > 32;
             }
             let t = wide(target);
             ShellExecuteW(
@@ -492,7 +499,9 @@ pub fn launch(target: &str) {
                 PCWSTR::null(),
                 PCWSTR::null(),
                 SW_SHOWNORMAL,
-            );
+            )
+            .0 as isize
+                > 32
         }
     }
 }

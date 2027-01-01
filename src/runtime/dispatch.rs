@@ -210,7 +210,6 @@ impl App {
                                 true,
                             ))
                         }
-                        flyout::Cmd::Notices => push(Ev::Notices),
                         flyout::Cmd::Pin(t) => {
                             self.dock.pin(&t);
                             self.sync_config(self.dock.hwnd, true);
