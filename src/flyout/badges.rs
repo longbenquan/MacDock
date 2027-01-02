@@ -63,18 +63,22 @@ pub fn toasts() -> Vec<(String, i64)> {
     query(false).into_iter().map(|n| (n.app, n.at)).collect()
 }
 fn query(details: bool) -> Vec<Notice> {
+    read_rows(details).unwrap_or_default()
+}
+
+fn read_rows(details: bool) -> Option<Vec<Notice>> {
     let mut list = Vec::new();
     let db_path = format!(
         "{}\\Microsoft\\Windows\\Notifications\\wpndatabase.db",
         std::env::var("LOCALAPPDATA").unwrap_or_default()
     );
     if !std::path::Path::new(&db_path).exists() {
-        return list;
+        return Some(list);
     }
     unsafe {
         let lib = sqlite_lib();
         if lib.is_invalid() {
-            return list;
+            return None;
         }
         let open: Open = f!(lib, s!("sqlite3_open_v2"), Open);
         let close: Close = f!(lib, s!("sqlite3_close"), Close);
@@ -85,13 +89,13 @@ fn query(details: bool) -> Vec<Notice> {
         let col_text: ColText = f!(lib, s!("sqlite3_column_text"), ColText);
         let col_i64: ColI64 = f!(lib, s!("sqlite3_column_int64"), ColI64);
 
-        let Ok(path) = CString::new(db_path) else { return list };
+        let Ok(path) = CString::new(db_path) else { return None };
         let mut db = std::ptr::null_mut();
         if open(path.as_ptr(), &mut db, 1 /* READONLY */, std::ptr::null()) != 0 {
             if !db.is_null() {
                 close(db);
             }
-            return list;
+            return None;
         }
         busy(db, 200);
         let fields = if details { ", substr(cast(n.Payload as text),1,16384)" } else { "" };
@@ -131,11 +135,11 @@ fn query(details: bool) -> Vec<Notice> {
                     });
                 }
             }
-            finalize(st);
         }
+        finalize(st);
         close(db);
+        Some(list)
     }
-    list
 }
 
 // ---------- when each app was last looked at, so toasts already seen don't keep a badge up
@@ -514,7 +518,7 @@ pub struct Center {
     swipe: Option<(u32, f32, f32)>,
     skip_click: bool,
     rows: Vec<Notice>,
-    rx: Option<std::sync::mpsc::Receiver<(bool, Vec<Notice>)>>,
+    rx: Option<std::sync::mpsc::Receiver<(bool, Option<Vec<Notice>>)>>,
     refreshed: std::time::Instant,
     hwnd: isize,
     first: usize,
@@ -626,10 +630,6 @@ impl Center {
     }
     // "Clear all": drop every toast from the Action Center database, then reload.
     fn clear_all(&mut self) {
-        self.rows.clear();
-        self.first = 0;
-        self.expanded = None;
-        self.stacks = StackMotion::default();
         self.load(true);
     }
     fn load(&mut self, clear: bool) {
@@ -649,37 +649,41 @@ impl Center {
             .spawn(move || {
                 let ok =
                     if clear || clear_aumid.is_some() { delete_toasts_matching(clear_aumid.as_deref()) } else { true };
-                let mut rows = query(true);
-                let mut groups = HashMap::new();
-                let mut names = HashMap::new();
-                let mut icons = HashMap::new();
-                unsafe {
-                    let _ = windows::Win32::System::Com::CoInitializeEx(
-                        None,
-                        windows::Win32::System::Com::COINIT_APARTMENTTHREADED,
-                    );
-                }
-                for n in &mut rows {
-                    let next = groups.len();
-                    n.group = *groups.entry(n.aumid.to_lowercase()).or_insert(next);
-                    let name = names.entry(n.app.clone()).or_insert_with(|| {
-                        let fallback = n.app.split('!').next().unwrap_or("").rsplit(['\\', '.']).next().unwrap_or("");
-                        if n.app.contains(['/', '\\', ':']) {
-                            fallback.to_owned()
-                        } else {
-                            crate::shell::friendly_name(None, Some(&n.app), fallback)
-                        }
-                    });
-                    if !n.app.contains(['/', '\\', ':']) && (icons.len() < 16 || icons.contains_key(&n.app)) {
-                        n.icon = icons
-                            .entry(n.app.clone())
-                            .or_insert_with(|| {
-                                crate::shell::icon(&format!(r"shell:AppsFolder\{}", n.app), 72).map(std::sync::Arc::new)
-                            })
-                            .clone();
+                let rows = read_rows(true).map(|mut rows| {
+                    let mut groups = HashMap::new();
+                    let mut names = HashMap::new();
+                    let mut icons = HashMap::new();
+                    unsafe {
+                        let _ = windows::Win32::System::Com::CoInitializeEx(
+                            None,
+                            windows::Win32::System::Com::COINIT_APARTMENTTHREADED,
+                        );
                     }
-                    n.app.clone_from(name);
-                }
+                    for n in &mut rows {
+                        let next = groups.len();
+                        n.group = *groups.entry(n.aumid.to_lowercase()).or_insert(next);
+                        let name = names.entry(n.app.clone()).or_insert_with(|| {
+                            let fallback =
+                                n.app.split('!').next().unwrap_or("").rsplit(['\\', '.']).next().unwrap_or("");
+                            if n.app.contains(['/', '\\', ':']) {
+                                fallback.to_owned()
+                            } else {
+                                crate::shell::friendly_name(None, Some(&n.app), fallback)
+                            }
+                        });
+                        if !n.app.contains(['/', '\\', ':']) && (icons.len() < 16 || icons.contains_key(&n.app)) {
+                            n.icon = icons
+                                .entry(n.app.clone())
+                                .or_insert_with(|| {
+                                    crate::shell::icon(&format!(r"shell:AppsFolder\{}", n.app), 72)
+                                        .map(std::sync::Arc::new)
+                                })
+                                .clone();
+                        }
+                        n.app.clone_from(name);
+                    }
+                    rows
+                });
                 if tx.send((ok, rows)).is_ok() {
                     unsafe {
                         let _ = windows::Win32::UI::WindowsAndMessaging::PostMessageW(
@@ -737,10 +741,14 @@ impl crate::flyout::Content for Center {
             Some(Ok((ok, rows))) => {
                 self.clear_failed = !ok;
                 self.swipe = None;
-                self.rows = rows;
-                self.stacks = StackMotion::default();
-                self.first = 0;
-                self.expanded = None;
+                if let Some(rows) = rows {
+                    self.rows = rows;
+                    self.stacks = StackMotion::default();
+                    self.first = 0;
+                    self.expanded = None;
+                } else {
+                    self.failed = true;
+                }
                 self.rx = None;
                 self.clamp_first();
             }
